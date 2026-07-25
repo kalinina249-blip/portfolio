@@ -181,6 +181,13 @@
   .tools-label{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--wine);}
   .tools-row{display:flex;flex-wrap:wrap;gap:10px 26px;}
   .tools-row span{font-family:var(--serif);font-size:clamp(17px,2vw,24px);color:var(--muted);}
+  .price-list{border-top:1px solid var(--line);}
+  .price-row{display:flex;align-items:baseline;gap:12px;padding:15px 0;border-bottom:1px solid var(--line);}
+  .price-row .s{font-family:var(--serif);font-size:clamp(16px,2.2vw,21px);color:var(--ink);}
+  .price-row .d{flex:1 1 auto;height:1px;border-bottom:1px dotted var(--line);align-self:flex-end;margin-bottom:6px;}
+  .price-row .p{font-family:var(--mono);font-size:14.5px;color:var(--wine);white-space:nowrap;font-variant-numeric:tabular-nums;}
+  .price-note{margin-top:22px;font-size:14px;color:var(--muted);max-width:60ch;}
+  .price-note b{color:var(--ink);}
   .contact{background:var(--card);border-top:1px solid var(--line);}
   .contact h2{font-size:clamp(30px,5vw,58px);margin-bottom:24px;}
   .contact .lead{margin-bottom:32px;}
@@ -417,6 +424,24 @@
       <span class="tools-label">Стек / инструменты</span>
       <div class="tools-row"><span>Midjourney</span><span>Flux</span><span>GPT Image</span><span>Nano Banana</span><span>Seedream</span><span>Ideogram</span><span>Blender</span><span>Photoshop</span><span>Remotion</span><span>ffmpeg</span></div>
     </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="shead rv"><h2>Стоимость</h2><span class="idx">Средний чек · РФ</span></div>
+    <div class="price-list rv">
+      <div class="price-row"><span class="s">Дизайн карточки / инфографика</span><span class="d"></span><span class="p">от 1 500 ₽ / шт</span></div>
+      <div class="price-row"><span class="s">Воронка карточек (6–8 кадров)</span><span class="d"></span><span class="p">от 9 000 ₽</span></div>
+      <div class="price-row"><span class="s">AI-фото товара (комплект)</span><span class="d"></span><span class="p">от 6 000 ₽</span></div>
+      <div class="price-row"><span class="s">Reels / короткое видео</span><span class="d"></span><span class="p">от 5 000 ₽</span></div>
+      <div class="price-row"><span class="s">SEO-описание карточки</span><span class="d"></span><span class="p">от 2 000 ₽</span></div>
+      <div class="price-row"><span class="s">Логотип</span><span class="d"></span><span class="p">от 15 000 ₽</span></div>
+      <div class="price-row"><span class="s">Фирменный стиль / бренд-борд</span><span class="d"></span><span class="p">от 40 000 ₽</span></div>
+      <div class="price-row"><span class="s">Лендинг под ключ</span><span class="d"></span><span class="p">от 45 000 ₽</span></div>
+      <div class="price-row"><span class="s">Ведение бренда под ключ</span><span class="d"></span><span class="p">от 60 000 ₽ / мес</span></div>
+    </div>
+    <p class="price-note rv">Цены — средние по рынку РФ, ориентир. Финальная — по объёму, сложности и срокам. <b>Первый концепт-кадр — бесплатно</b>, чтобы ты увидел стиль без риска.</p>
   </div>
 </section>
 
