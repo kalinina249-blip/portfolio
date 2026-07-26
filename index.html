@@ -218,6 +218,20 @@
     html{scroll-behavior:auto;}
   }
 </style>
+
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=111045011', 'ym');
+
+    ym(111045011, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/111045011" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
 </head>
 <body>
 
@@ -427,7 +441,7 @@
   </div>
 </section>
 
-<section>
+<section id="pricing">
   <div class="wrap">
     <div class="shead rv"><h2>Стоимость</h2><span class="idx">Прайс</span></div>
     <div class="price-list rv">
@@ -487,5 +501,41 @@
   })();
 </script>
 
+
+<!-- Metrika goals -->
+<script>
+(function(){
+  var ID = 111045011;
+  var fired = {};
+  function goal(n){
+    if (fired[n]) return;
+    fired[n] = 1;
+    if (window.ym) ym(ID, 'reachGoal', n);
+  }
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var a = t.closest('a');
+    if (!a) return;
+    var h = a.getAttribute('href') || '';
+    if (h.indexOf('FotoFabrikaWBbot') > -1) { fired['bot'] = 0; goal('bot'); }
+    else if (h.indexOf('t.me/') > -1)       { fired['telegram'] = 0; goal('telegram'); }
+    else if (h.indexOf('tel:') === 0)       { fired['call'] = 0; goal('call'); }
+    else if (h.indexOf('mailto:') === 0)    { fired['mail'] = 0; goal('mail'); }
+  }, true);
+  function watch(id, name){
+    var s = document.getElementById(id);
+    if (!s || !('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function(en){
+      en.forEach(function(x){ if (x.isIntersecting) { goal(name); io.disconnect(); } });
+    }, {threshold: 0.25});
+    io.observe(s);
+  }
+  function init(){ watch('work','works_view'); watch('pricing','pricing_view'); watch('contact','contact_view'); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+<!-- /Metrika goals -->
 </body>
 </html>
