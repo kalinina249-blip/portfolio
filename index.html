@@ -246,6 +246,43 @@
   @media (prefers-reduced-motion:reduce){
     .btn,.toggle,.clist a{transition:none;}
   }
+
+  /* v18 motion */
+  /* 0. точка после фамилии — белая всегда, hero тёмный в обеих темах */
+  .hero h1 .thin{color:#f4f7fb;}
+
+  /* 3. вход hero */
+  @keyframes heroin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  .hero-left>*,.hero-right{animation:heroin .5s cubic-bezier(.2,.7,.2,1) both;}
+  .hero-left>*:nth-child(1){animation-delay:0s;}
+  .hero-left>*:nth-child(2){animation-delay:.05s;}
+  .hero-left>*:nth-child(3){animation-delay:.1s;}
+  .hero-left>*:nth-child(4){animation-delay:.15s;}
+  .hero-left>*:nth-child(5){animation-delay:.2s;}
+  .hero-right{animation-delay:.1s;}
+
+  /* 4. стаггер кадров внутри кейса: ревил переезжает с контейнера на детей */
+  .case.rv{opacity:1;transform:none;transition:none;}
+  .case.rv>.case-head,.case.rv figure,.case.rv>.sitelink{
+    opacity:0;transform:translateY(18px);
+    transition:opacity .55s cubic-bezier(.2,.7,.2,1),transform .55s cubic-bezier(.2,.7,.2,1);}
+  .case.rv.in>.case-head,.case.rv.in figure,.case.rv.in>.sitelink{opacity:1;transform:none;}
+  .case.rv.in figure{transition-delay:.05s;}
+  .case.rv.in .collage figure:nth-child(2),.case.rv.in .ba figure:nth-child(2){transition-delay:.1s;}
+  .case.rv.in .collage figure:nth-child(3),.case.rv.in .ba figure:nth-child(3){transition-delay:.15s;}
+  .case.rv.in .collage figure:nth-child(4),.case.rv.in .ba figure:nth-child(4){transition-delay:.2s;}
+  .case.rv.in>.sitelink{transition-delay:.15s;}
+
+  /* 5. фоновое видео hero проявляется, а не втыкается первым кадром */
+  .hero-bg{opacity:0;transition:opacity .6s cubic-bezier(.2,.7,.2,1);}
+  .hero-bg.ready{opacity:1;}
+
+  @media (prefers-reduced-motion:reduce){
+    .hero-left>*,.hero-right{animation:none;opacity:1;transform:none;}
+    .case.rv>.case-head,.case.rv figure,.case.rv>.sitelink{
+      opacity:1;transform:none;transition:none;}
+    .hero-bg{transition:none;}
+  }
 </style>
 
 <!-- Yandex.Metrika counter -->
@@ -541,6 +578,10 @@
       var el=0,dur=1500;var iv=setInterval(function(){el+=40;var pr=Math.min(1,el/dur);var ea=1-Math.pow(1-pr,3);n.textContent=fmt(to*ea,dec,pre,suf,ds);if(pr>=1){clearInterval(iv);n.textContent=fmt(to,dec,pre,suf,ds);}},40);
     });},{threshold:.4});
     document.querySelectorAll('.kpi .n[data-to]').forEach(function(n){kio.observe(n);});
+    document.querySelectorAll('.hero-bg').forEach(function(v){
+      if(v.readyState>=3){ v.classList.add('ready'); }
+      else{ v.addEventListener('canplay',function(){v.classList.add('ready');},{once:true}); }
+    });
   })();
 </script>
 
