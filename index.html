@@ -217,6 +217,35 @@
     .btn:not(.ghost)::after{display:none;}
     html{scroll-behavior:auto;}
   }
+
+  /* v17 press+theme */
+  /* 1. отклик на нажатие */
+  .btn{transition:transform .16s cubic-bezier(.2,.7,.2,1),filter .2s ease-out;}
+  .toggle{transition:transform .16s cubic-bezier(.2,.7,.2,1),background .2s;}
+  .clist a{transition:border-color .2s,opacity .16s cubic-bezier(.2,.7,.2,1);}
+  .btn:active{transform:scale(.97);}
+  .clist a:active{opacity:.6;}
+  @media (hover:hover) and (pointer:fine){
+    .toggle:active{transform:rotate(20deg) scale(.95);}
+  }
+  /* на тач-устройствах hover залипает после тапа — гасим весь hover-слой */
+  @media (hover:none),(pointer:coarse){
+    .toggle:hover{transform:none;}
+    .toggle:active{transform:scale(.95);}
+    .btn:hover{transform:none;filter:none;}
+    .brandlogo:hover .logobadge{transform:none;box-shadow:0 6px 20px rgba(0,0,0,.4);}
+    .collage figure:hover img{transform:none;}
+    .ba figure:hover img{transform:none;}
+    .siteshot:hover img{transform:none;}
+  }
+  /* 2. кросс-фейд при переключении темы */
+  @media (prefers-reduced-motion:no-preference){
+    ::view-transition-old(root),::view-transition-new(root){
+      animation-duration:200ms;animation-timing-function:cubic-bezier(.2,.7,.2,1);}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .btn,.toggle,.clist a{transition:none;}
+  }
 </style>
 
 <!-- Yandex.Metrika counter -->
@@ -478,8 +507,22 @@
   (function(){
     var t=document.getElementById('tg');
     function cur(){return document.documentElement.getAttribute('data-theme')||'dark';}
+    var vt=null, seq=0;
     t.addEventListener('click',function(){
-      document.documentElement.setAttribute('data-theme', cur()==='dark'?'light':'dark');
+      var next=cur()==='dark'?'light':'dark';
+      var my=++seq;
+      var apply=function(){
+        if(my!==seq) return;
+        document.documentElement.setAttribute('data-theme',next);
+      };
+      if(vt||!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches){
+        apply(); return;
+      }
+      vt=document.startViewTransition(apply);
+      vt.finished.then(function(){vt=null;},function(){vt=null;});
+      setTimeout(function(){
+        if(document.documentElement.getAttribute('data-theme')!==next) apply();
+      },300);
     });
     var io=new IntersectionObserver(function(es){
       es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
