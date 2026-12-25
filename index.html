@@ -262,7 +262,19 @@
   .collage.modu img{aspect-ratio:4/3;}
   .collage.reels{grid-template-columns:repeat(4,1fr);}
   .collage.reels figure video{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;}
+  .collage.fash{grid-template-columns:repeat(3,1fr);}
+  .collage.fash figure{position:relative;cursor:pointer;}
+  .collage.fash figure video{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;}
+  .vid-cap{position:absolute;left:12px;bottom:12px;right:56px;font-family:var(--mono);font-size:11px;
+    letter-spacing:.1em;text-transform:uppercase;color:#fff;background:rgba(7,23,57,.78);
+    padding:5px 10px;border-radius:16px;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .vid-snd{position:absolute;right:12px;bottom:12px;width:36px;height:36px;border-radius:50%;
+    border:1px solid rgba(227,195,157,.55);background:rgba(7,23,57,.84);color:#e3c39d;
+    cursor:pointer;display:grid;place-items:center;font-size:15px;z-index:3;transition:background .2s,transform .15s;}
+  .vid-snd:hover{background:#e3c39d;color:#071739;}
+  .vid-snd.on{background:#e3c39d;color:#071739;}
   @media(max-width:860px){.collage.c4,.collage.c3,.collage.modu,.collage.reels{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:700px){.collage.fash{grid-template-columns:1fr;max-width:360px;}}
   @media(max-width:600px){.collage.brand{grid-template-columns:1fr;}}
   @media(max-width:460px){.collage.c4,.collage.c3,.collage.c2,.collage.modu{grid-template-columns:1fr;}}
 
@@ -518,7 +530,7 @@
     <div class="shead rv"><h2>Избранные работы</h2><span class="idx">Нажмите на фото для увеличения</span></div>
 
     <div class="filters rv" role="tablist" aria-label="Фильтр работ">
-      <button class="fbtn active" data-filter="all">Все проекты (10)</button>
+      <button class="fbtn active" data-filter="all">Все проекты (11)</button>
       <button class="fbtn" data-filter="mp">Маркетплейсы и съёмка</button>
       <button class="fbtn" data-filter="brand">Брендинг и упаковка</button>
       <button class="fbtn" data-filter="3d">3D и реклама</button>
@@ -548,10 +560,44 @@
       </div>
     </article>
 
-    <!-- 02 AI CREATOR BRANDING -->
+    <!-- 02 FASHION AI VIDEO -->
+    <article class="case rv" data-cat="web brand mp">
+      <div class="case-head">
+        <span class="tag">02 · Fashion & Beauty · AI-видео 9:16</span>
+        <h3>Рекламные фэшн-ролики и лукбуки уровня глянца</h3>
+        <p>Коммерческие 15-секундные ролики для брендов одежды, аксессуаров и косметики: от дерзкой beauty-кампании с 3D-декорациями до подиумного лукбука и «тихого люкса». Нажмите на ролик, чтобы включить звук.</p>
+      </div>
+      <div class="case-biz">
+        <div><span>Задача</span><p>Получить имиджевые рекламные ролики для Reels, таргета и видеообложек без бюджета 300 000+ ₽ на продакшн.</p></div>
+        <div><span>Решение</span><p>Режиссура, AI-генерация видео, графика, саунд-дизайн и монтаж под разные характеры бренда.</p></div>
+        <div><span>Результат</span><p>Готовые вертикальные ролики уровня федеральной рекламы и глянца за 2–4 дня.</p></div>
+      </div>
+      <div class="collage fash">
+        <figure class="snd-card">
+          <video class="lazy-vid" src="assets/fashion-rhode.mp4" poster="assets/fashion-rhode-poster.webp" muted loop playsinline preload="metadata"></video>
+          <span class="vid-cap">Beauty-кампания · Rhode</span>
+          <button type="button" class="vid-snd" aria-label="Включить звук">🔇</button>
+        </figure>
+        <figure class="snd-card">
+          <video class="lazy-vid" src="assets/fashion-look.mp4" poster="assets/fashion-look-poster.webp" muted loop playsinline preload="metadata"></video>
+          <span class="vid-cap">High-Fashion лукбук · Кожа</span>
+          <button type="button" class="vid-snd" aria-label="Включить звук">🔇</button>
+        </figure>
+        <figure class="snd-card">
+          <video class="lazy-vid" src="assets/fashion-luxury.mp4" poster="assets/fashion-luxury-poster.webp" muted loop playsinline preload="metadata"></video>
+          <span class="vid-cap">Quiet Luxury · Перчатки</span>
+          <button type="button" class="vid-snd" aria-label="Включить звук">🔇</button>
+        </figure>
+      </div>
+      <div class="case-actions">
+        <a class="btn ghost" href="#contact" data-select-task="Лендинг / Reels">Заказать AI-ролик для бренда →</a>
+      </div>
+    </article>
+
+    <!-- 03 AI CREATOR BRANDING -->
     <article class="case rv" data-cat="brand">
       <div class="case-head">
-        <span class="tag">02 · Брендинг · Айдентика</span>
+        <span class="tag">03 · Брендинг · Айдентика</span>
         <h3>Логотип, монограмма и бренд-борд в 4 стилях</h3>
         <p>Личный бренд «AI Creator» в 4 разных характерах: минимал-«журавли», тонкая монограмма, современный русский стиль и beauty-глянец. От знака и палитры до применения на носителях.</p>
       </div>
@@ -571,7 +617,7 @@
     <!-- 03 CLOTHING -->
     <article class="case rv" data-cat="mp">
       <div class="case-head">
-        <span class="tag">03 · Одежда · Маркетплейсы</span>
+        <span class="tag">04 · Одежда · Маркетплейсы</span>
         <h3>Editorial-лукбук и визуальная воронка одежды</h3>
         <p>Один артикул — целая серия журнальных образов: разные позы, живой контровый свет, лофт и деталировка ткани вместо скучной каталожной статики.</p>
       </div>
@@ -590,7 +636,7 @@
     <!-- 04 BLENDER 3D -->
     <article class="case rv" data-cat="3d mp">
       <div class="case-head">
-        <span class="tag">04 · 3D и формы · Blender</span>
+        <span class="tag">05 · 3D и формы · Blender</span>
         <h3>Продуктовый дизайн форм — «русский стиль × AI»</h3>
         <p>Разработка авторских форм с нуля: 3D-модель в Blender → роспись под целевой сегмент (хохлома, гжель, зимняя коллекция) → готовый рекламный кадр.</p>
       </div>
@@ -609,7 +655,7 @@
     <!-- 05 RESIN ART -->
     <article class="case rv" data-cat="mp">
       <div class="case-head">
-        <span class="tag">05 · Предметка · Товары для творчества</span>
+        <span class="tag">06 · Предметка · Товары для творчества</span>
         <h3>Молды и резин-арт в премиальном интерьере</h3>
         <p>От процесса заливки до готового изделия в кадре: эпоксидная смола, сухоцветы, поталь и мягкий свет — подача, которая продаёт мечту о результате.</p>
       </div>
@@ -628,7 +674,7 @@
     <!-- 06 PREMIUM PRODUCT -->
     <article class="case rv" data-cat="mp 3d">
       <div class="case-head">
-        <span class="tag">06 · Премиум-предметка · Реклама</span>
+        <span class="tag">07 · Премиум-предметка · Реклама</span>
         <h3>Рекламная предметная съёмка люкс-товаров</h3>
         <p>Часы, парфюм, кофе и аксессуары: сложная работа со стеклом, металлом, отражениями и драматичным светом уровня федеральной рекламы.</p>
       </div>
@@ -647,7 +693,7 @@
     <!-- 07 LIFESTYLE -->
     <article class="case rv" data-cat="mp 3d">
       <div class="case-head">
-        <span class="tag">07 · Lifestyle · Динамика</span>
+        <span class="tag">08 · Lifestyle · Динамика</span>
         <h3>Товар в среде и движении</h3>
         <p>Динамичный коммерческий контент и кинематографичный lifestyle: товар в действии, в естественной среде и живом контексте.</p>
       </div>
@@ -660,7 +706,7 @@
     <!-- 08 POSTERS -->
     <article class="case rv" data-cat="3d brand">
       <div class="case-head">
-        <span class="tag">08 · Реклама · Постеры</span>
+        <span class="tag">09 · Реклама · Постеры</span>
         <h3>Рекламные постеры и кинолук</h3>
         <p>Концепт-креативы уровня билборда и таргетированной рекламы: герой-кадр, глубокий свет и аккуратная типографика.</p>
       </div>
@@ -673,7 +719,7 @@
     <!-- 09 REELS -->
     <article class="case rv" data-cat="web mp">
       <div class="case-head">
-        <span class="tag">09 · Видео и Reels</span>
+        <span class="tag">10 · Видео и Reels</span>
         <h3>Цепляющие AI-ролики для внешнего трафика</h3>
         <p>Формат коротких видео с высоким удержанием: анимированный AI-герой + сильный текстовый хук для Reels, Shorts и видеообложек WB.</p>
       </div>
@@ -688,7 +734,7 @@
     <!-- 10 LANDING -->
     <article class="case rv" data-cat="web brand">
       <div class="case-head">
-        <span class="tag">10 · Сайты под ключ</span>
+        <span class="tag">11 · Сайты под ключ</span>
         <h3>Продающие лендинги на AI — от структуры до запуска</h3>
         <p>Собираю быстрые, стильные одностраничники под любой бизнес, бренд или презентацию продукта. Пример — живой сайт NEXUS AI.</p>
       </div>
@@ -989,6 +1035,34 @@
     });
   }, {threshold: 0.25});
   document.querySelectorAll('.lazy-vid').forEach(function(v){ vidIO.observe(v); });
+
+  // 6b. Sound toggle for Fashion video cards (only one unmuted at a time)
+  var sndCards = Array.from(document.querySelectorAll('.snd-card'));
+  sndCards.forEach(function(card){
+    var v = card.querySelector('video');
+    var b = card.querySelector('.vid-snd');
+    function toggleSnd(e){
+      if (e) e.stopPropagation();
+      var turnOn = v.muted;
+      sndCards.forEach(function(other){
+        var ov = other.querySelector('video');
+        var ob = other.querySelector('.vid-snd');
+        ov.muted = true;
+        ob.textContent = '🔇';
+        ob.classList.remove('on');
+        ob.setAttribute('aria-label', 'Включить звук');
+      });
+      if (turnOn){
+        v.muted = false;
+        v.play().catch(function(){});
+        b.textContent = '🔊';
+        b.classList.add('on');
+        b.setAttribute('aria-label', 'Выключить звук');
+      }
+    }
+    card.addEventListener('click', toggleSnd);
+    b.addEventListener('click', toggleSnd);
+  });
 
   // 7. Interactive Before / After slider
   var baData = {
