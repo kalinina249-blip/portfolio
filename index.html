@@ -198,7 +198,7 @@
     font-weight:700;font-size:15px;box-shadow:0 6px 22px rgba(0,0,0,.45);border:2px solid #fff;}
   .ba-range{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:5;margin:0;}
   .ba-badge{position:absolute;top:14px;z-index:3;font-family:var(--mono);font-size:11px;letter-spacing:.14em;
-    text-transform:uppercase;padding:5px 11px;border-radius:20px;background:rgba(7,23,57,.82);color:#fff;pointer-events:none;}
+    text-transform:uppercase;padding:5px 11px;border-radius:20px;background:rgba(7,23,57,.82);color:#fff;pointer-events:none;transition:opacity .2s;}
   .ba-badge.l{left:14px;}
   .ba-badge.r{right:14px;background:rgba(227,195,157,.92);color:#071739;font-weight:600;}
 
@@ -493,13 +493,13 @@
     <div class="ba-layout rv">
       <div class="ba-stage" id="baStage">
         <img id="baAfter" src="assets/ba-after-1.webp" alt="После AI-съёмки">
+        <span class="ba-badge r" id="baBadgeR">AI-съёмка</span>
         <div class="ba-before-wrap" id="baBeforeWrap">
           <img id="baBefore" src="assets/ba-before-1.webp" alt="Исходное фото товара">
+          <span class="ba-badge l" id="baBadgeL">Исходник</span>
         </div>
-        <span class="ba-badge l">Исходник</span>
-        <span class="ba-badge r">AI-съёмка</span>
         <div class="ba-divider" id="baDivider"><div class="ba-knob">↔</div></div>
-        <input class="ba-range" id="baRange" type="range" min="2" max="98" value="50" aria-label="Сравнить до и после">
+        <input class="ba-range" id="baRange" type="range" min="0" max="100" value="42" aria-label="Сравнить до и после">
       </div>
 
       <div class="ba-info">
@@ -1088,12 +1088,17 @@
   var baRange = document.getElementById('baRange');
   var baBeforeWrap = document.getElementById('baBeforeWrap');
   var baDivider = document.getElementById('baDivider');
+  var baBadgeL = document.getElementById('baBadgeL');
+  var baBadgeR = document.getElementById('baBadgeR');
   function setBA(val){
-    baBeforeWrap.style.clipPath = 'inset(0 ' + (100 - val) + '% 0 0)';
-    baDivider.style.left = val + '%';
+    var v = Number(val);
+    baBeforeWrap.style.clipPath = 'inset(0 ' + (100 - v) + '% 0 0)';
+    baDivider.style.left = v + '%';
+    if (baBadgeL) baBadgeL.style.opacity = v < 22 ? '0' : '1';
+    if (baBadgeR) baBadgeR.style.opacity = v > 76 ? '0' : '1';
   }
   baRange.addEventListener('input', function(){ setBA(this.value); });
-  setBA(50);
+  setBA(42);
 
   document.querySelectorAll('.ba-tab').forEach(function(btn){
     btn.addEventListener('click', function(){
@@ -1104,7 +1109,7 @@
       document.getElementById('baAfter').src = d.after;
       document.getElementById('baTitle').textContent = d.title;
       document.getElementById('baDesc').textContent = d.desc;
-      baRange.value = 50; setBA(50);
+      baRange.value = 38; setBA(38);
     });
   });
 
